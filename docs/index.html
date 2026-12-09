@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ODySE: Evidence-Selected Minority-Aware Ranking for Pluralistic Preferences</title>
+<meta name="description" content="ODySE fits regularised prototype residuals around a shared population anchor and admits flexible reward representations only when held-out evidence supports them (AAAI 2027).">
+<meta property="og:title" content="ODySE: Evidence-Selected Minority-Aware Ranking for Pluralistic Preferences">
+<meta property="og:description" content="Recover minority preference rankings without giving up the population ranking.">
+<meta property="og:image" content="static/images/figure_v3.png">
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="venue">AAAI 2027</span>
+  <h1>ODySE</h1>
+  <p class="sub">Evidence-Selected Minority-Aware Ranking for Pluralistic Preferences</p>
+  <div class="authors">
+    Yujin Park<sup>1</sup>, Haejun Chung<sup>1*</sup>, Ikbeom Jang<sup>2*</sup>
+  </div>
+  <div class="affil"><sup>1</sup>Hanyang University, Seoul &nbsp;·&nbsp; <sup>2</sup>Hankuk University of Foreign Studies, Yongin &nbsp;·&nbsp; <sup>*</sup>Corresponding authors</div>
+  <div class="btns">
+    <span class="btn off" title="Link will be added">📄 Paper (soon)</span>
+    <span class="btn off" title="Link will be added">📎 Supplementary (soon)</span>
+    <a class="btn" href="https://github.com/yujinPark02/ODySE-AAAI27">💻 Code</a>
+    <a class="btn" href="https://github.com/yujinPark02/ODySE-AAAI27/tree/main/data/human_study">🗂 Human-study data</a>
+  </div>
+</header>
+
+<section style="border-top:0;padding-top:6px">
+  <div class="fig">
+    <img src="static/images/figure_v3.png" alt="Motivation of ODySE: complete pooling suppresses a coherent minority, per-rater personalisation overfits; ODySE shares a population anchor and adds prototype-level residuals." onerror="this.parentNode.style.display='none'">
+    <div class="cap">Complete pooling suppresses a coherent shape-sensitive minority, whereas unrestricted per-rater personalisation overfits sparse observations (left). ODySE combines a shared anchor with prototype-indexed group-level residuals to recover distinct majority and minority rankings (right).</div>
+  </div>
+</section>
+
+<section id="abstract">
+  <h2>Abstract</h2>
+  <p>A central challenge in pluralistic alignment is to learn reward models that respect heterogeneous human preferences. A single population ranking can fit aggregate judgments while obscuring coherent minority preferences, whereas per-rater models can overfit sparse feedback. We introduce <b>ODySE</b> (<i>Orthogonal Dyadic Signal Estimation</i>), which fits regularised prototype-level residuals around a shared population anchor and admits flexible reward representations only when supported by held-out evidence.</p>
+  <p>Across six image datasets and four controlled disagreement regimes, ODySE has the highest mean worst-group Kendall correlation among the methods evaluated, with population fidelity close to pooled Bradley–Terry. In a 55-rater human study, its prototype-residual model reduces held-out negative log-likelihood for the high-opposition cohort and the model-specific worst-20% rater tail relative to a consensus baseline, with nominal 95% bootstrap gain intervals excluding zero. The rater-macro Brier score also improves, while the rater-macro NLL contrast remains inconclusive. These results support group-ranking recovery in controlled settings and targeted predictive gains for human raters underserved by consensus, without establishing stable human preference groups.</p>
+</section>
+
+<section id="method">
+  <h2>Method</h2>
+  <div class="grid">
+    <div class="card"><b>1 · Shared anchor</b><p>A centred, ℓ2-regularised Bradley–Terry score θ keeps the population ranking.</p></div>
+    <div class="card"><b>2 · Prototype residuals</b><p>Prototypes are discovered from training judgments only; each gets a shrunken feature-space correction v<sub>c</sub>.</p></div>
+    <div class="card"><b>3 · Evidence gate</b><p>Item-space, Cluster-BT or Mixture-BT-EM candidates are used only if their held-out gain has a positive lower confidence bound.</p></div>
+  </div>
+  <div class="eq">θ<sub>c</sub> = θ + Z v<sub>c</sub> + r<sub>c</sub>, &nbsp;&nbsp; d<sup>ref</sup><sub>cij</sub> = (θ<sub>i</sub> − θ<sub>j</sub>) + (z<sub>i</sub> − z<sub>j</sub>)<sup>⊤</sup> v<sub>c</sub> &nbsp;&nbsp; (r<sub>c</sub> = 0 in the reference)</div>
+  <ol class="steps">
+    <li><b>Discover prototypes.</b> An auxiliary Bradley–Terry fit gives regularised rater directions u<sub>a</sub>; Euclidean k-means (K = 4) clusters them. Known raters keep their training assignment at test time.</li>
+    <li><b>Fit the reference M<sub>ref</sub>.</b> Refit and centre the shared anchor, hold it fixed, and solve one ridge residual per prototype. A Laplace-evidence (empirical-Bayes) fixed point sets the precision so weakly supported residuals shrink to the anchor.</li>
+    <li><b>Audit flexible candidates.</b> For each family f, compute the rater-macro validation gain Δ<sub>f</sub> over M<sub>ref</sub> on reserved comparisons and a rater-bootstrap lower bound LCB<sub>.05</sub>(Δ<sub>f</sub>).</li>
+    <li><b>Select.</b> Return the eligible family (LCB &gt; 0) with the largest Δ<sub>f</sub>, otherwise M<sub>ref</sub> unchanged.</li>
+  </ol>
+  <div class="note"><b>Conditional guarantee (Proposition 1).</b> With the anchor and routing fixed and a connected design, the feature-visible residual's logit error is O(n<sup>−1/2</sup>) as group comparisons accumulate, so a minority reversal with margin larger than the bound is preserved. The guarantee excludes learned anchors or routing, flexible candidates and gate safety.</div>
+</section>
+
+<section id="simulation">
+  <h2>Controlled simulation</h2>
+  <p>Six image pools (PARA, KonIQ-10k, LIVE Challenge, FIQS, DeepDRiD, LDCT-IQAC) × four disagreement regimes × ten seeds; ten baselines. Worst-group Kendall τ is computed against hidden group rankings used only for evaluation.</p>
+  <h3>Mean worst-group τ (higher is better)</h3>
+  <div class="bars">
+    <div class="bar ours"><span>ODySE (ours)</span><div class="track"><div class="fill" style="width:72.3%"></div></div><span class="v">.723</span></div>
+    <div class="bar"><span>HJA</span><div class="track"><div class="fill" style="width:60.2%"></div></div><span class="v">.602</span></div>
+    <div class="bar"><span>Cluster-BT</span><div class="track"><div class="fill" style="width:52.8%"></div></div><span class="v">.528</span></div>
+    <div class="bar"><span>Mixture-BT-EM</span><div class="track"><div class="fill" style="width:51.3%"></div></div><span class="v">.513</span></div>
+    <div class="bar"><span>Parsimonious MEH</span><div class="track"><div class="fill" style="width:26.7%"></div></div><span class="v">.267</span></div>
+    <div class="bar"><span>Pooled BT</span><div class="track"><div class="fill" style="width:25.4%"></div></div><span class="v">.254</span></div>
+    <div class="bar"><span>Bayesian-CJ</span><div class="track"><div class="fill" style="width:25.3%"></div></div><span class="v">.253</span></div>
+    <div class="bar"><span>Crowd-BT</span><div class="track"><div class="fill" style="width:17.6%"></div></div><span class="v">.176</span></div>
+    <div class="bar"><span>Dawid–Skene+BT</span><div class="track"><div class="fill" style="width:8.3%"></div></div><span class="v">.083</span></div>
+    <div class="bar"><span>JA-BT</span><div class="track"><div class="fill" style="width:0%"></div></div><span class="v">−.037</span></div>
+  </div>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Method</th><th>Mean τ<sub>worst</sub></th><th>Feature-visible</th><th>Minority + contam.</th><th>Sparse</th><th>Item-space</th><th>Global τ</th></tr></thead>
+    <tbody>
+      <tr><td>Pooled BT</td><td>.254</td><td>.253</td><td>.245</td><td>.252</td><td>.264</td><td>.751</td></tr>
+      <tr><td>Cluster-BT</td><td>.528</td><td>.563</td><td>.394</td><td>.548</td><td>.605</td><td>.752</td></tr>
+      <tr><td>HJA</td><td>.602</td><td>.600</td><td>.572</td><td>.627</td><td>.608</td><td>.651</td></tr>
+      <tr class="ours"><td>ODySE (ours)</td><td>.723</td><td>.813</td><td>.647</td><td>.798</td><td>.631</td><td>.747</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="cap">Mean across six dataset-level means (ten seeds each). The full ten-baseline table is in the paper. Paired gain over HJA: +.121 (95% CI [.100, .139]); +.213 for feature-visible disagreement, but only +.023 with an interval spanning zero when disagreement lives in item space.</p>
+
+  <h3>What makes it work</h3>
+  <ul>
+    <li><b>Both ingredients are needed.</b> Removing the feature residual <i>or</i> training-only prototype discovery collapses recovery to the pooled floor (.517 → .253).</li>
+    <li><b>The gate buys the item-space regime.</b> Feature-conditioned reference alone: .263; with evidence-selected flexible candidates: .631. The gate kept the reference in all 180 non-item-space worlds and selected a flexible candidate in all 60 item-space worlds.</li>
+    <li><b>Selection vs. access.</b> Averaged over regimes, access to the candidates raises worst-group τ from .631 to .721 (validation-NLL selection); the bootstrap gate reaches .7225 (oracle: .728).</li>
+  </ul>
+</section>
+
+<section id="human">
+  <h2>Human study</h2>
+  <p>55 Prolific raters each judged 180 image pairs (9,900 responses) from the PARA pool. All estimators are scored on the same held-out rater–pair units. The <b>high-opposition cohort</b> is defined from <i>training</i> responses only (the 20% of raters who most often oppose a consensus fit that excludes them).</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Held-out metric (lower is better)</th><th>Bayesian-CJ</th><th>Human MEH</th><th>ODySE M<sub>ref</sub></th><th>Gain [95% CI]</th></tr></thead>
+    <tbody>
+      <tr><td>High-opposition cohort NLL</td><td>.600</td><td>.585</td><td><b>.582</b></td><td>+.017 [.005, .034]</td></tr>
+      <tr><td>Worst-20% rater NLL</td><td>.652</td><td>.659</td><td><b>.643</b></td><td>+.009 [.001, .018]</td></tr>
+      <tr><td>Rater-macro NLL</td><td>.543</td><td>.544</td><td><b>.537</b></td><td>+.005 [−.001, .012]</td></tr>
+      <tr><td>Rater-macro Brier</td><td>.183</td><td>.181</td><td><b>.180</b></td><td>+.003 [.001, .006]</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note"><b>What we do and do not claim.</b> Gains are concentrated in raters underserved by consensus; the overall rater-macro NLL contrast is <b>inconclusive</b>. Rater-specific Tie/Unsure behaviour is also predictable, and partitions learned from different acquisition arms agree only weakly. The results support targeted predictive improvement, <b>not</b> the existence of stable human preference groups.</div>
+</section>
+
+<section id="code">
+  <h2>Code &amp; reproduction</h2>
+  <p>The repository reproduces the simulation (Table 1) and the human-study comparison (Tables 2–3). The human-study point estimates above are reproduced exactly by one command on the anonymised release.</p>
+<pre><button class="copy" onclick="copyPre(this)">Copy</button><code>git clone https://github.com/yujinPark02/ODySE-AAAI27.git &amp;&amp; cd ODySE
+pip install -e .
+python scripts/run_human_study.py          # Tables 2–3 (no download needed)
+python scripts/run_simulation.py --workers 32   # Table 1 (needs item features, see data/README.md)</code></pre>
+  <p>A map from every equation, table and hyper-parameter to the code is in <a href="https://github.com/yujinPark02/ODySE-AAAI27/blob/main/PAPER_CODE_MAP.md"><code>PAPER_CODE_MAP.md</code></a>.</p>
+</section>
+
+<section id="limitations">
+  <h2>Limitations</h2>
+  <p>Feature-conditioned corrections depend on the frozen representation. Flexible candidates recover structure from observed comparisons, but their item scores are transductive. The human study uses a single image pool and known raters, leaving transfer to new raters and domains open, and using such rewards for policy optimisation would require evaluating their effect on policy outputs.</p>
+</section>
+
+<section id="bibtex">
+  <h2>BibTeX</h2>
+<pre><button class="copy" onclick="copyPre(this)">Copy</button><code>@inproceedings{park2027odyse,
+  title     = {{ODySE}: Evidence-Selected Minority-Aware Ranking for Pluralistic Preferences},
+  author    = {Park, Yujin and Chung, Haejun and Jang, Ikbeom},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</code></pre>
+</section>
+
+<footer>© 2027 the authors. Code under the MIT license. Page layout inspired by common academic project pages.</footer>
+</div>
+<script>
+function copyPre(btn){var t=btn.parentNode.querySelector('code').innerText;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},1500)}).catch(function(){btn.textContent='Select & copy'})}
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "odyse"
+version = "1.0.0"
+description = "ODySE: Evidence-Selected Minority-Aware Ranking for Pluralistic Preferences"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pandas>=2.0", "scikit-learn>=1.3"]
+
+[project.optional-dependencies]
+ja-bt = ["torch>=2.0"]            # only the JA-BT baseline needs PyTorch
+dev = ["pytest>=7"]
+features = ["torch>=2.0", "open_clip_torch", "pillow"]
+
+[tool.setuptools.packages.find]
+include = ["odyse*"]

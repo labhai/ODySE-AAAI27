@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+# datasets & features are not redistributed (see data/README.md)
+data/raw/
+data/processed/
+*.npy
+*.npz
+# run outputs (the reference Table 1 run is kept)
+results/*
+!results/table1_reproduction.csv
+!results/.gitkeep
+.DS_Store

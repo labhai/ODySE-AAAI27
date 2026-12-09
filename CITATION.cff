@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper."
+title: "ODySE: Evidence-Selected Minority-Aware Ranking for Pluralistic Preferences"
+type: software
+authors:
+  - family-names: Park
+    given-names: Yujin
+    orcid: "https://orcid.org/0009-0001-8988-5698"
+    affiliation: "Hanyang University"
+  - family-names: Chung
+    given-names: Haejun
+    orcid: "https://orcid.org/0000-0001-8959-237X"
+    affiliation: "Hanyang University"
+  - family-names: Jang
+    given-names: Ikbeom
+    orcid: "https://orcid.org/0000-0002-6901-983X"
+    affiliation: "Hankuk University of Foreign Studies"
+license: MIT
+repository-code: "https://github.com/yujinPark02/ODySE-AAAI27"
