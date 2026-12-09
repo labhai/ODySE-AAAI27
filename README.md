@@ -157,3 +157,4 @@ docs/             project page (GitHub Pages)
 Code: MIT (see [`LICENSE`](LICENSE)). The image datasets (PARA, KonIQ-10k, LIVE Challenge, FIQS, DeepDRiD, LDCT-IQAC)
 keep their original licences and are **not** redistributed here; the anonymised human-study responses are released for
 research reproduction only.
+# ODySE-AAAI27
