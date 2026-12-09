@@ -113,6 +113,25 @@
   <div class="note"><b>What we do and do not claim.</b> Gains are concentrated in raters underserved by consensus; the overall rater-macro NLL contrast is <b>inconclusive</b>. Rater-specific Tie/Unsure behaviour is also predictable, and partitions learned from different acquisition arms agree only weakly. The results support targeted predictive improvement, <b>not</b> the existence of stable human preference groups.</div>
 </section>
 
+<section id="tool">
+  <h2>Annotation tool</h2>
+  <p>The human study was collected with a purpose-built web interface for pairwise comparison. Each rater sees two images side by side and chooses <b>Left</b>, <b>Right</b>, or <b>Tie / Unsure</b>. The three-way response is what the Davidson tie likelihood in the paper models, so ties are recorded rather than forced into a choice.</p>
+  <div class="mock" aria-label="Schematic of the comparison screen (placeholder images, not study stimuli)">
+    <div class="mock-top"><span class="pill">Progress 37 / 180</span><div class="mbar"><div class="mfill" style="width:20.5%"></div></div></div>
+    <div class="mock-q">Which image do you prefer?</div>
+    <div class="mock-pair"><div class="mock-img">Image A</div><div class="mock-img">Image B</div></div>
+    <div class="mock-btns"><span class="mb">◀ Left</span><span class="mb tie">Tie / Unsure</span><span class="mb">Right ▶</span></div>
+    <div class="mock-cap">Schematic of the comparison screen. Placeholders stand in for the study photographs.</div>
+  </div>
+  <div class="grid">
+    <div class="card"><b>Three-way response</b><p>Left, Right, or Tie / Unsure, answered by button or keyboard (← , ↓ / Space, →).</p></div>
+    <div class="card"><b>Randomised orientation</b><p>Which image appears on the left is randomised per trial, so display-side bias can be estimated as a separate rater parameter.</p></div>
+    <div class="card"><b>Per-rater quality audit</b><p>An admin view reports repeat inconsistency, transitivity-cycle violations, position bias and tie miscalibration per rater. These feed the reliability weights; disagreement with the majority is never an exclusion rule.</p></div>
+    <div class="card"><b>Event log</b><p>Every response is stored as an append-only event (rater, pair, orientation, outcome), and the released <code>study_labels.csv</code> is an anonymised export of these responses.</p></div>
+  </div>
+  <div class="note"><b>Availability.</b> The server is part of our broader data-collection codebase and is <b>not</b> included in this repository, which contains only the code behind the paper's tables. The released data in <code>data/human_study/</code> are the anonymised responses it produced.</div>
+</section>
+
 <section id="code">
   <h2>Code &amp; reproduction</h2>
   <p>The repository reproduces the simulation (Table 1) and the human-study comparison (Tables 2–3). The human-study point estimates above are reproduced exactly by one command on the anonymised release.</p>
